@@ -19,8 +19,7 @@ public class Country {
 
     private LocalDateTime lastUpdated = LocalDateTime.now();
 
-    public Country() {
-    }
+    public Country() {}
 
     public Country(String code, String name, double area) {
         this.code = code;

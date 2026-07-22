@@ -1,0 +1,81 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 350px;
+    text-align: center;
+}
+h2 {
+    margin-bottom: 20px;
+    color: #1e3c72;
+}
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #2a5298;
+}
+.switch {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+.switch a {
+    color: #1e3c72;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.success {
+    color: #28a745;
+}
+.error {
+    color: #dc3545;
+}
+.hidden {
+    display: none;
+}
