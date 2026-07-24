@@ -3,11 +3,15 @@ package com.interactivemap.world_travel_stats.controller;
 import com.interactivemap.world_travel_stats.service.UserService;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/*
+ *  Controller class for handling User registration and login
+ */
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -22,7 +26,7 @@ public class UserController {
     public ResponseEntity<String> register(@RequestBody UserRequest request) {
         try {
             userService.registerUser(request.getUsername(), request.getPassword());
-            return ResponseEntity.ok("User registered succesfully!");
+            return ResponseEntity.ok("User registered successfully!");
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
@@ -33,7 +37,7 @@ public class UserController {
     public ResponseEntity<String> login(@RequestBody UserRequest request) {
         boolean success = userService.loginUser(request.getUsername(), request.getPassword());
         if (success) {
-            return ResponseEntity.ok("Login succesfull!");
+            return ResponseEntity.ok("Login successfull!");
         } else {
             return ResponseEntity.status(401).body("Username or password is incorrect!");
         }

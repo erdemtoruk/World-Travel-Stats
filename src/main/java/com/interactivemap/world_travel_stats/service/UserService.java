@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+/*
+ *  Service class for handling User authentication and registration
+ */
 @Service
 public class UserService {
     private final UserRepository userRepository;

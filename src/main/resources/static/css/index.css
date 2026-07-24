@@ -1,81 +1,58 @@
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-    height: 100vh;
+    font-family: Arial, sans-serif;
     margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+}
+
+header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    color: #333;
+    background-color: #333;
+    color: white;
+    padding: 15px 30px;
 }
-.container {
-    background: #fff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    width: 350px;
-    text-align: center;
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
 }
-h2 {
-    margin-bottom: 20px;
-    color: #1e3c72;
+
+.auth-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
-.form-group {
-    margin-bottom: 15px;
-    text-align: left;
-}
-label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 600;
-    font-size: 14px;
-}
-input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    box-sizing: border-box;
-    font-size: 14px;
-}
-button {
-    width: 100%;
-    padding: 10px;
-    background: #1e3c72;
+
+.btn {
+    background-color: #007bff;
     color: white;
     border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 4px;
     cursor: pointer;
-    margin-top: 10px;
-    transition: background 0.2s;
-}
-button:hover {
-    background: #2a5298;
-}
-.switch {
-    margin-top: 15px;
-    font-size: 14px;
-    color: #555;
-}
-.switch a {
-    color: #1e3c72;
     text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
-}
-.message {
-    margin-top: 15px;
     font-size: 14px;
-    font-weight: 600;
 }
-.success {
-    color: #28a745;
+
+.btn:hover {
+    background-color: #0056b3;
 }
-.error {
-    color: #dc3545;
+
+.btn-danger {
+    background-color: #dc3545;
 }
-.hidden {
-    display: none;
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+main {
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    color: #333;
 }

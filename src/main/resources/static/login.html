@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/login.css">
+    <script src="/js/login.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Return Main Page -->
+        <div class="back-home">
+            <a href="/index.html">← Return Main Page</a>
+        </div>
+
+        <!-- Login form -->
+        <div id="login-box">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="login-username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="Enter password">
+            </div>
+            <button onclick="login()">Login</button>
+            <div class="switch">Don't have an account? <a onclick="toggleForms()">Register</a></div>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="register-box" class="hidden">
+            <h2>Register</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="reg-username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Enter password">
+            </div>
+            <button onclick="register()">Register</button>
+            <div class="switch">Already have an account? <a onclick="toggleForms()">Login</a></div>
+        </div>
+
+        <div id="response-message" class="message"></div>
+    </div>
+</body>
+</html>
