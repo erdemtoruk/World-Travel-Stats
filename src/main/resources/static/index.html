@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>World Travel Stats</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css">
     <link rel="stylesheet" href="/css/index.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
     <script src="/js/index.js"></script>
 </head>
 <body>
@@ -16,10 +20,14 @@
         </div>
     </header>
 
-    <main>
-        <h1>Welcome</h1>
-        <p>Map will be added</p>
+    <main class="map-container">
+        <div class="sidebar">
+            <h2>Travel Stats</h2>
+            <p>User: <b id="displayUsername">Not Logined</b></p>
+            <div id="statsInfo"></div>
+        </div>
+        <!-- Map -->
+        <div id="map"></div>
     </main>
-    
 </body>
 </html>
