@@ -1,7 +1,15 @@
 package com.interactivemap.world_travel_stats.config;
 
-import com.interactivemap.world_travel_stats.entity.Country;
-import com.interactivemap.world_travel_stats.repository.CountryRepository;
+import java.util.ArrayList;
+import java.util.List;
+
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpResponse;
+import java.net.http.HttpRequest;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,15 +18,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpResponse;
-import java.net.http.HttpRequest;
-
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.List;
+import com.interactivemap.world_travel_stats.entity.Country;
+import com.interactivemap.world_travel_stats.repository.CountryRepository;
 
 @Component
 public class DatabaseInitializer implements CommandLineRunner {
@@ -90,7 +91,7 @@ public class DatabaseInitializer implements CommandLineRunner {
                 // Filtering each retrieved record
                 for (JsonNode node : response) {
                     String parentCode = node.path("parent").path("alpha_2").asText("");
-                    String code = node.path("codes").path("alpha_3").asText("");
+                    String code = node.path("codes").path("alpha_2").asText("");
                     String name = node.path("names").path("common").asText("None");
                     double area = node.path("area").path("kilometers").asDouble(0.0);
 

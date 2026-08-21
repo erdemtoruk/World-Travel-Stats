@@ -1,11 +1,15 @@
 package com.interactivemap.world_travel_stats.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-import java.time.LocalDateTime;
-
+/**
+ * Entity class representing the "countries" table in the database.
+ * Stores geographical and identification details for each country.
+ */
 @Entity
 @Table(name = "countries")
 public class Country {

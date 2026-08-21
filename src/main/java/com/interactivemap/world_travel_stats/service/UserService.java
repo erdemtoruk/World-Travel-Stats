@@ -1,15 +1,15 @@
 package com.interactivemap.world_travel_stats.service;
 
-import com.interactivemap.world_travel_stats.entity.User;
-import com.interactivemap.world_travel_stats.repository.UserRepository;
+import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import com.interactivemap.world_travel_stats.entity.User;
+import com.interactivemap.world_travel_stats.repository.UserRepository;
 
-/*
- *  Service class for handling User authentication and registration
+/**
+ * Service class responsible for handling user authentication and registration logic.
  */
 @Service
 public class UserService {
@@ -21,27 +21,40 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Registration
+    /**
+     * Registers a new user with a unique username and a securely hashed password.
+     * 
+     * @param username The desired username for registration
+     * @param rawPassword The plain-text password provided by the user
+     * @return The newly saved User entity
+     * @throws RuntimeException if the username is already taken
+     */
     public User registerUser(String username, String rawPassword) {
-        // Check User Name
+        // Check if the username already exists in the database
         if (userRepository.findByUsername(username).isPresent()) {
             throw new RuntimeException("This user name exist!");
         }
 
-        // Encode password
+        // Encode the raw password
         String encodedPassword = passwordEncoder.encode(rawPassword);
 
         User newUser = new User(username, encodedPassword);
         return userRepository.save(newUser);
     }
 
-    // Login
+    /**
+     * Authenticates a user by verifying their username and matching the raw password against the stored hash.
+     * 
+     * @param username The username attempting to log in
+     * @param rawPassword The plain-text password provided during login
+     * @return true if credentials match successfully, false otherwise
+     */
     public boolean loginUser(String username, String rawPassword) {
         Optional<User> userOpt = userRepository.findByUsername(username);
         
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            // Check password
+            // Compare the raw password with the encoded database password
             return passwordEncoder.matches(rawPassword, user.getPassword());
         }
         return false;

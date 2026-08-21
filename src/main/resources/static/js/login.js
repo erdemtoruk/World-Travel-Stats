@@ -1,9 +1,15 @@
+/**
+ * Toggles between the login and registration forms on the UI.
+ */
 function toggleForms() {
     document.getElementById('login-box').classList.toggle('hidden');
     document.getElementById('register-box').classList.toggle('hidden');
     document.getElementById('response-message').innerText = '';
 }
 
+/**
+ * Handles user registration by sending credentials to the backend API.
+ */
 async function register() {
     const username = document.getElementById('reg-username').value;
     const password = document.getElementById('reg-password').value;
@@ -27,10 +33,13 @@ async function register() {
         }
     } catch (err) {
         msgBox.className = 'message error';
-        msgBox.innerText = 'Bağlantı hatası oluştu!';
+        msgBox.innerText = 'Connection error!';
     }
 }
 
+/**
+ * Handles user login by authenticating credentials with the backend API.
+ */
 async function login() {
     const username = document.getElementById('login-username').value;
     const password = document.getElementById('login-password').value;
@@ -46,7 +55,9 @@ async function login() {
 
         if (response.ok) {
             msgBox.className = 'message success';
-            msgBox.innerText = text + ' Harita sayfasına yönlendiriliyorsunuz...';
+            msgBox.innerText = text + ' Reditected to map page...';
+
+            // Save active username to localStorage for session tracking
             localStorage.setItem("username", username);
             setTimeout(() => {
                 window.location.href = '/index.html';
@@ -57,6 +68,6 @@ async function login() {
         }
     } catch (err) {
         msgBox.className = 'message error';
-        msgBox.innerText = 'Bağlantı hatası oluştu!';
+        msgBox.innerText = 'Connection Error!';
     }
 }

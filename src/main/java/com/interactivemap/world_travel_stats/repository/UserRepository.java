@@ -1,19 +1,22 @@
 package com.interactivemap.world_travel_stats.repository;
 
-import com.interactivemap.world_travel_stats.entity.User;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
+import com.interactivemap.world_travel_stats.entity.User;
 
-/*
- *  Repository interface for User table in database
+/**
+ * Repository interface for managing User database operations.
  */
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-    /*
-     *  Finds and returns a user object in User table with given username
-     *  If the user does not exist return null
+    /**
+     * Finds and returns a User entity by its unique username.
+     * 
+     * @param username The username to search for
+     * @return An Optional containing the User if found, or empty if not
      */
     Optional<User> findByUsername(String username);
 }

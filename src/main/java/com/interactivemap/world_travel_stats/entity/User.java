@@ -12,6 +12,11 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
+/**
+ * Entity class representing the "users" table in the database.
+ * Stores user credentials and manages the Many-to-Many relationship 
+ * with visited countries through the join table "user_countries".
+ */
 @Entity
 @Table(name = "users")
 public class User {
@@ -23,6 +28,7 @@ public class User {
 
     private String password;    // Password
 
+    // Many-to-Many relationship mapping users to their visited countries
     @ManyToMany
     @JoinTable(
         name = "user_countries",
