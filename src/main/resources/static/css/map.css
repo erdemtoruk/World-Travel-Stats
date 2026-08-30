@@ -1,0 +1,134 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e3c72;
+    color: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.auth-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar {
+    background-color: #212529;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    transition: background-color 0.2s;
+    font-size: 0.9rem;
+}
+
+.btn-secondary { 
+    background-color: #6c757d; 
+    color: white; 
+}
+.btn-secondary:hover { 
+    background-color: #5c636a; 
+}
+
+.btn-danger { 
+    background-color: #dc3545; 
+    color: white; 
+}
+.btn-danger:hover { 
+    background-color: #bb2d3b; 
+}
+
+/* Harita ve Yan Menü Düzeni */
+.map-container {
+    display: flex;
+    height: calc(100vh - 65px);
+}
+
+.sidebar {
+    width: 320px;
+    background: white;
+    padding: 25px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    color: #1e3c72;
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.info-text {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+#map {
+    flex-grow: 1;
+    background: #eef2f5;
+}
+
+.stats-card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.stats-card p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.stats-card b {
+    color: #1e3c72;
+}
+
+.stats-card hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}

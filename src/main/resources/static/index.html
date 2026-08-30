@@ -1,33 +1,35 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>World Travel Stats</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css">
     <link rel="stylesheet" href="/css/index.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
     <script src="/js/index.js"></script>
 </head>
 <body>
 
-    <header>
-        <div class="logo">🌍 World Travel Stats</div>
-        <div class="auth-container" id="authArea">
-            <!-- JavaScript fill this area -->
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="/index.html">🌍 World Travel Stats</a>
+        <div class="auth-area" id="authArea">
+            <!-- Will be filled -->
         </div>
-    </header>
+    </nav>
 
-    <main class="map-container">
-        <div class="sidebar">
-            <h2>Travel Stats</h2>
-            <p>User: <b id="displayUsername">Not Logined</b></p>
-            <div id="statsInfo"></div>
+    <!-- Main Content Container -->
+    <div class="container">
+        <div class="welcome-card">
+            <h1>Welcome to World Travel Stats</h1>
+            <p>
+                This application allows you to track the countries you've visited across the globe, calculate your explored surface area ratios, and visualize your travel journey interactively!
+            </p>
+            <hr class="divider">
+            <div id="welcomeActionArea">
+                <!-- Buttons will come -->
+            </div>
         </div>
-        <!-- Map -->
-        <div id="map"></div>
-    </main>
+    </div>
 </body>
 </html>

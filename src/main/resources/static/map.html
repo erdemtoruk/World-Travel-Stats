@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Travel Stats</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css">
+    <link rel="stylesheet" href="/css/map.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+    <script src="/js/map.js"></script>
+</head>
+<body>
+
+    <!-- Index ile birebir aynı navbar yapısı ve sınıfları -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="/">🌍 World Travel Stats</a>
+        <div class="auth-area" id="authArea">
+            <!-- JavaScript burayı dinamik olarak dolduracak -->
+        </div>
+    </nav>
+
+    <main class="map-container">
+        <div class="sidebar">
+            <h2>Travel Stats</h2>
+            <div id="statsInfo"></div>
+        </div>
+        <!-- Map -->
+        <div id="map"></div>
+    </main>
+</body>
+</html>

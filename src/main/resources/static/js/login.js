@@ -55,7 +55,7 @@ async function login() {
 
         if (response.ok) {
             msgBox.className = 'message success';
-            msgBox.innerText = text + ' Reditected to map page...';
+            msgBox.innerText = text;
 
             // Save active username to localStorage for session tracking
             localStorage.setItem("username", username);
