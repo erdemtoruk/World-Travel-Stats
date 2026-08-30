@@ -55,7 +55,6 @@ public class DatabaseInitializer implements CommandLineRunner {
             if (daysBetween >= 3) {
                 update = true;
                 System.out.println("Datas are old! Updating...");
-                countryRepository.deleteAll();
             } else {
                 System.out.println("Datas are up to date.");
             }

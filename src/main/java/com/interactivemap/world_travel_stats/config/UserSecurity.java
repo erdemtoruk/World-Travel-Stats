@@ -2,7 +2,10 @@ package com.interactivemap.world_travel_stats.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -12,6 +15,7 @@ import org.springframework.security.web.SecurityFilterChain;
  * Manages password encoding strategies and endpoint permissions.
  */
 @Configuration
+@EnableWebSecurity
 public class UserSecurity {
     /**
      * Defines the password encoder bean using BCrypt hashing algorithm 
@@ -26,8 +30,8 @@ public class UserSecurity {
 
     /**
      * Configures the security filter chain for HTTP requests.
-     * Disables CSRF for simplified API usage and permits all incoming requests 
-     * without requiring authentication for development/testing purposes.
+     * Restricts endpoint and page access based on authentication status,
+     * preparing the groundwork for future guest mode capabilities.
      * 
      * @param http HttpSecurity configuration object
      * @return Configured SecurityFilterChain
@@ -38,9 +42,23 @@ public class UserSecurity {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .anyRequest().permitAll()
+                .requestMatchers("/", "/index.html", "/login.html", "/register.html", "/css/**", "/js/**", "/api/users/**").permitAll()
+                
+                .requestMatchers("/map.html", "/api/country/**").authenticated()
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form.disable())
+            .logout(logout -> logout
+                .logoutUrl("/api/users/logout")
+                .logoutSuccessUrl("/index.html")
+                .permitAll()
             );
         
         return http.build();
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
+        return authConfig.getAuthenticationManager();
     }
 }
